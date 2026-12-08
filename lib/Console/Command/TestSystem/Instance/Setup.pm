@@ -161,6 +161,8 @@ sub Run {
     $DatabaseSystemName =~ s{-}{_}xmsg;     # replace - by _ (hyphens not allowed in database name)
     $DatabaseSystemName =~ s{\.}{_}xmsg;    # replace . by _ (hyphens not allowed in database name)
     $DatabaseSystemName = substr( $DatabaseSystemName, 0, 16 );    # shorten the string (mysql requirement)
+    $DatabaseSystemName = "znuny_$DatabaseSystemName"
+        if $DatabaseType ne 'Mysql';                               # only MySQL/MariaDB can deal with numeric DB names
 
     # Copy WebApp.conf file.
     my $WebAppConfFile     = $FrameworkDirectory . '/Kernel/WebApp.conf';
