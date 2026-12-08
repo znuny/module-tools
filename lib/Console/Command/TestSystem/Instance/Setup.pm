@@ -423,7 +423,7 @@ EOD
     $Self->Print("\n  <yellow>Creating Database...</yellow>\n");
     {
         if ( $DatabaseType eq 'Mysql' ) {
-            my $CharsetSQL = 'CHARSET utf8mb3 COLLATE utf8_general_ci';
+            my $CharsetSQL = 'CHARSET utf8mb3 COLLATE utf8mb3_general_ci';
             if (
                 $MajorVersion > 7 ||
                 $MajorVersion == 7 && $MinorVersion >= 1
